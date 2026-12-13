@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Josip — portfolio</title>
+<meta name="claude:search" content="Personal portfolio of a full-stack engineer applying for an applied AI and automation role, in English and Danish. Raphael's School of Athens opens like an arch as you scroll, then three apps he built, each in its own colour with a product spec, followed by experience, skills, a few personal photos and contact details. Deep indigo with wide, heavy grotesque type.">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:dark;--n:#14162e;--iv:#f2eadb;--ink:#141310;--am:#f5a524;--mu:#a3a2bb;--line:rgba(242,234,219,.16);--f:'Archivo',system-ui,-apple-system,'Helvetica Neue',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--n);color:var(--iv);font:400 18px/1.6 var(--f);font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+p{max-width:60ch;margin:0 0 1em}
+h1,h2,h3{font-family:var(--f);font-stretch:125%;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(48px,8.6vw,132px)}
+.in{max-width:1280px;margin-inline:auto}
+.sec{padding-block:clamp(88px,11vw,160px);padding-inline:max(5vw,16px)}
+.lab{font-size:15px;font-weight:500;color:var(--mu);margin:0 0 18px}
+.blank{color:var(--mu);border-bottom:1px dashed var(--mu)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);color:var(--iv);transition:background .3s}
+.nav.s{background:rgba(20,22,46,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.logo{font-family:var(--f);font-stretch:125%;font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;line-height:44px;white-space:nowrap}
+.links{display:none;gap:clamp(16px,2.4vw,32px);font-size:14px}
+.links a{text-decoration:none;opacity:.8}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nr{display:flex;align-items:center;gap:6px}
+.lang{display:flex}
+.nav:not(.s) .logo{opacity:0;pointer-events:none}.logo{transition:opacity .3s}
+.lang button,.pill{min-height:44px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.lang button{min-width:40px;border:0;opacity:.55}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.pill{padding:0 18px;border:1px solid rgba(242,234,219,.5);border-radius:99px}
+@media(min-width:980px){.links{display:flex}#mb{display:none}}
+.menu{position:fixed;inset:0;z-index:60;background:var(--n);display:none;flex-direction:column;padding:10px max(5vw,16px) 32px}
+.menu.o{display:flex}
+.menu .top{display:flex;justify-content:space-between;align-items:center}
+.menu nav{margin-block:auto}
+.menu nav a{display:block;font-family:var(--f);font-stretch:125%;font-weight:800;letter-spacing:-.02em;font-size:clamp(36px,10vw,64px);text-transform:uppercase;text-decoration:none;line-height:1.1;padding-block:4px;border-bottom:1px solid var(--line)}
+</style>
+<header class="nav" id="nav">
+ <a class="logo" href="#top" aria-label="Josip Miljak, back to top" data-da-label="Josip Miljak, til toppen">JOSIP MILJAK</a>
+ <nav class="links" aria-label="Main menu" data-da-label="Hovedmenu">
+  <a href="#work" data-da="Projekter">Work</a><a href="#experience" data-da="Erfaring">Experience</a><a href="#skills" data-da="Kompetencer">Skills</a><a href="#contact" data-da="Kontakt">Contact</a>
+ </nav>
+ <div class="nr">
+  <div class="lang" role="group" aria-label="Language" data-da-label="Sprog"><button data-l="en" aria-pressed="true">EN</button><button data-l="da" aria-pressed="false">DA</button></div>
+  <button class="pill" id="mb" aria-expanded="false" aria-controls="menu" data-da="Menu">Menu</button>
+ </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+ <div class="top"><span class="logo">JOSIP MILJAK</span><button class="pill" id="mc" data-da="Luk">Close</button></div>
+ <nav aria-label="Menu">
+  <a href="#work" data-da="Projekter">Work</a><a href="#experience" data-da="Erfaring">Experience</a><a href="#skills" data-da="Kompetencer">Skills</a><a href="#contact" data-da="Kontakt">Contact</a>
+ </nav>
+</div>
+
+<main id="top">
+
+<style>
+.hero{height:240svh;position:relative}
+.hs{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,#262a58,var(--n) 70%)}
+.arch{position:absolute;inset:0;clip-path:inset(38svh 24vw 0 24vw round 26vw 26vw 0 0);will-change:clip-path}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 56%;max-width:none;transform:scale(1.12);will-change:transform}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,22,46,.6),transparent 32%,rgba(14,15,32,.35) 55%,rgba(14,15,32,.92));opacity:var(--o,0)}
+.nmw{position:absolute;left:0;right:0;top:calc(64px + 4svh);text-align:center;z-index:2;pointer-events:none;padding-inline:16px}
+.nm{font-size:clamp(46px,8.6vw,156px);line-height:.86;display:flex;justify-content:center;gap:0 .22em;flex-wrap:wrap}
+.subw{opacity:calc(1 - var(--o,0))}
+.nm span{display:block;overflow:hidden;padding:.04em .02em .1em;margin-block:-.04em -.1em}
+.nm i{font-style:normal;display:block;transform:translateY(108%);animation:up 1.2s cubic-bezier(.16,.9,.2,1) forwards}
+.nm span:nth-child(2) i{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.sub{margin:clamp(12px,1.6vw,20px) auto 0;max-width:none;font-size:clamp(15px,1.3vw,18px);color:#d9d3c6;opacity:0;animation:fade 1s .7s forwards}
+@keyframes fade{to{opacity:1}}
+.hb{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 max(5vw,16px) max(28px,4svh);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(18px,3svh,28px);opacity:var(--o,0)}
+.hb p{margin:0 auto;font-size:clamp(18px,1.8vw,23px);max-width:34ch;line-height:1.4;text-shadow:0 1px 18px rgba(0,0,0,.5)}
+.hb small{display:block;font-size:13px;color:#d9d3c6;margin-top:10px}
+.go{flex:none;width:108px;height:108px;border:1px solid rgba(242,234,219,.8);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.3;text-decoration:none;transition:background .3s,color .3s}
+.go:hover,.go:focus-visible{background:var(--am);border-color:var(--am);color:var(--ink)}
+.cue{position:absolute;left:50%;bottom:14px;width:1px;height:40px;background:linear-gradient(transparent,var(--iv));animation:cue 2s ease-in-out infinite;opacity:calc(.8 - var(--o,0)*4)}
+@keyframes cue{0%,100%{transform:translateY(-8px) scaleY(.6)}50%{transform:none}}
+@media(max-width:700px){.arch{clip-path:inset(31svh 7vw 0 7vw round 43vw 43vw 0 0)}.go{width:92px;height:92px}}
+@media(prefers-reduced-motion:reduce){.hero{height:100svh}.arch{clip-path:none!important;--o:1}.arch img{transform:none!important}.hb{--o:1}.nm i,.sub{transform:none;opacity:1}}
+</style>
+<section class="hero" id="hero" aria-label="Introduction" data-da-label="Introduktion">
+ <div class="hs" id="hs">
+  <div class="arch" id="arch"><img id="fresco" src="img/atena.jpg" alt="Raphael, The School of Athens: Plato and Aristotle at the centre of a Renaissance hall" data-da-alt="Rafael, Skolen i Athen: Platon og Aristoteles i midten af en renæssancehal" fetchpriority="high"></div>
+  <div class="nmw"><h1 class="nm" aria-label="Josip Miljak"><span><i>Josip</i></span><span><i>Miljak</i></span></h1>
+   <div class="subw"><p class="sub" data-da="AI-ingeniør og full-stack-udvikler · København">AI engineer &amp; full-stack developer · Copenhagen</p></div></div>
+  <div class="hb">
+   <p data-da="Jeg bygger LLM-produkter, der virker i produktion, med fem års full-stack-erfaring bag mig.<small>Rafael, Skolen i Athen, 1509–1511</small>">I build LLM products that hold up in production, with five years of full-stack work behind them.<small>Raphael, The School of Athens, 1509–1511</small></p>
+   <a class="go" href="#work" data-da="Se<br>projekter ↓">See<br>the work ↓</a>
+  </div>
+  <div class="cue" aria-hidden="true"></div>
+ </div>
+</section>
+<style>
+.ab{display:grid;gap:44px;align-items:end}
+@media(min-width:900px){.ab{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:6vw}}
+.ab h2{margin-bottom:36px}
+.ab .big{font-size:clamp(21px,1.9vw,26px);line-height:1.45;max-width:30em}
+.ab p{color:#d9d3c6}
+.por{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#1d2044}
+.por img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+</style>
+<section class="sec" id="about">
+ <div class="in ab">
+  <div>
+   <h2 data-da="Hej, jeg er Josip.">Hi, I'm Josip.</h2>
+   <p class="big" data-da="Jeg er AI-ingeniør og full-stack-udvikler i København. I fem år har jeg bygget produktionssoftware hos Rambøll, Goodiebox og Råhandel, mest i TypeScript, React og Node.js på Postgres.">I'm an AI engineer and full-stack developer in Copenhagen. For five years I've built production software at Rambøll, Goodiebox and Råhandel, mostly in TypeScript, React and Node.js on Postgres.</p>
+   <p data-da="I 2026 startede jeg mit eget firma, Bithavn, og udgav mine egne apps fra første skitse til App Store. Den nyeste, Angles, er bygget op om en LLM, og det er det arbejde, jeg vil lave mere af: anvendt AI, som folk faktisk bruger, bygget med samme standard som resten af stakken.">In 2026 I started my own company, Bithavn, and shipped my own apps from the first sketch to the App Store. The newest, Angles, is built around an LLM, and that is the work I want to do more of: applied AI that people actually use, built to the same standard as the rest of the stack.</p>
+  </div>
+  <figure class="por"><img src="img/portret.jpg" alt="Josip holding an espresso cup up to one eye, as if looking through it" data-da-alt="Josip holder en espressokop op foran det ene øje, som om han kigger gennem den" loading="lazy"></figure>
+ </div>
+</section>
+
+<style>
+.wk{padding:clamp(40px,6vw,72px) max(5vw,16px) 0}
+.pj{position:relative;overflow:hidden;padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.pj .top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,4vw,48px)}
+.pj .ic{width:clamp(84px,10vw,132px);height:auto;border-radius:24%;flex:none}
+.pj .st{font-size:15px;font-weight:500;text-align:right;margin:0}
+.pj .st i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;font-style:normal}
+.pj h3{font-size:clamp(56px,12.5vw,200px);white-space:nowrap;font-weight:900;line-height:.8;letter-spacing:-.035em;margin:0 0 clamp(36px,5vw,64px);padding-bottom:clamp(28px,4vw,48px);border-bottom:1px solid currentColor}
+.pj .cols{display:grid;gap:40px}
+@media(min-width:900px){.pj .cols{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:6vw}}
+.pj .tx .lede{font-size:clamp(22px,2.1vw,30px);line-height:1.3;font-weight:500;margin-bottom:24px;max-width:24em}
+.pj .tx p{font-size:18px}
+.pj dl{margin:0;font-size:16px}
+.pj dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--pl)}
+.pj dl div:last-child{border-bottom:1px solid var(--pl)}
+.pj dt{color:var(--pm)}
+.pj dd{margin:0}
+.pj .lk{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;font-size:17px;font-weight:500}
+.pj .lk a{text-underline-offset:6px;text-decoration-thickness:1px}
+.pj .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px 4vw;margin-top:clamp(40px,5vw,64px);padding-top:28px;border-top:1px solid var(--pl)}
+.pj .nums b{display:block;font-size:clamp(40px,4.6vw,64px);font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:1;margin-bottom:10px}
+.pj .nums span{display:block;font-size:15px;line-height:1.45;color:var(--pm);max-width:22em}
+.an .nums b{color:var(--am)}.tl .nums b{color:#c9b6ff}
+.an{background:#0c0d1c;--pl:rgba(242,234,219,.16);--pm:#9d9cb4}
+.an::before{content:"";position:absolute;left:-10%;top:-30%;width:70%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(245,140,30,.28),transparent);pointer-events:none}
+.an .in{position:relative}
+.an h3{color:var(--iv)}
+.an .st i{background:var(--am)}
+.tl{background:#25174f;--pl:rgba(242,234,219,.18);--pm:#b8acd8}
+.tl::before{content:"";position:absolute;right:-15%;top:-25%;width:70%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(176,140,255,.3),transparent);pointer-events:none}
+.tl .in{position:relative}
+.tl .st i{background:#7ee3a1}
+.as{background:var(--iv);color:var(--ink);color-scheme:light;--pl:rgba(20,19,16,.16);--pm:#6b645a}
+.as .ic{background:var(--ink);color:var(--iv);display:grid;place-items:center;aspect-ratio:1;font:900 clamp(44px,5vw,68px)/1 var(--f);font-stretch:125%}
+.as .st i{background:var(--ink);opacity:.35}
+</style>
+<div class="wk" id="work"><div class="in"><p class="lab" data-da="Projekter · tre apps, jeg har designet, bygget og udgivet selv">Work · three apps I designed, built and shipped myself</p></div></div>
+
+<section class="pj an" aria-labelledby="h-angles">
+ <div class="in">
+  <div class="top"><img class="ic" src="img/angles.png" alt="Angles app icon" data-da-alt="Angles' app-ikon"><p class="st"><i></i><span data-da="iOS · udgivet i App Store">iOS · live on the App Store</span></p></div>
+  <h3 id="h-angles">Angles</h3>
+  <div class="cols">
+   <div class="tx">
+    <p class="lede" data-da="Til det øjeblik, hvor en negativ tanke sidder fast. Man skriver den ned og får fire korte bud på den, hver med sin egen stemme.">For the moment a negative thought gets stuck. You write it down and get four short takes on it, each in its own voice.</p>
+    <p data-da="Hver tanke går gennem to LLM-trin. Et beslutningstrin tjekker sikkerheden, stiller op til to opfølgende spørgsmål, når der mangler kontekst, og rangerer seks stemmer. Et skrivetrin lægger en skjult plan med en ny teknik til hver af de fire bedste stemmer og skriver dem derefter. En linter tjekker hvert svar og beder om én målrettet omskrivning, når det fejler. Sorg og reel skade får deres egen Solemn-vej, og offentlige kort modereres, før andre ser dem.">Each thought goes through two LLM steps. A decision step checks safety, asks up to two follow-up questions when context is missing, and ranks six voices. A writer step makes a hidden plan with a different technique for each of the four best voices, then writes them. A linter checks every answer and asks for one targeted rewrite when it fails. Grief and real harm get their own Solemn path, and public cards are moderated before anyone else sees them.</p>
+    <p data-da="Serveren vælger model pr. trin: Mistral Small først og GPT-4.1 mini som fallback inden for telefonens deadline på 25 sekunder. Resultaterne signeres, så API'et kun gemmer kort, det selv har lavet, og hvert kald til en udbyder måles i tokens og pris uden at gemme brugerens tekst. Ændringer måler jeg med min egen eval på 102 testtanker, bedømt af en judge-model: den gennemsnitlige tone gik fra 3,0 til 4,9 ud af 5 mellem første baseline og seneste kørsel.">The server picks the model per step: Mistral Small first, GPT-4.1 mini as the fallback inside the phone's 25-second deadline. Results are signed, so the API only saves cards it produced itself, and every provider call is metered for tokens and cost without storing the user's text. I measure changes with my own eval of 102 test thoughts scored by a judge model: average tone went from 3.0 to 4.9 out of 5 between the first baseline and the latest run.</p>
+   </div>
+   <div>
+    <dl>
+     <div><dt data-da="Platform">Platform</dt><dd>iPhone</dd></div>
+     <div><dt data-da="Klient">Client</dt><dd>SwiftUI, iOS 17</dd></div>
+     <div><dt>Backend</dt><dd>Hono, Node.js, Drizzle, Postgres</dd></div>
+     <div><dt data-da="Modeller">Models</dt><dd data-da="Mistral Small, GPT-4.1 mini som fallback">Mistral Small, GPT-4.1 mini as fallback</dd></div>
+     <div><dt data-da="Konto og betaling">Account &amp; payment</dt><dd data-da="Sign in with Apple, StoreKit 2 verificeret på serveren">Sign in with Apple, StoreKit 2 verified on the server</dd></div>
+     <div><dt>Hosting</dt><dd>Railway, Docker</dd></div>
+    </dl>
+    <p class="lk"><a href="https://useangles.app/" target="_blank" rel="noopener">useangles.app ↗</a><a href="https://apps.apple.com/dk/app/angles-reframe-thoughts/id6811873869" target="_blank" rel="noopener">App Store ↗</a></p>
+   </div>
+  </div>
+  <div class="nums">
+   <div><b>100%</b><span data-da="sikkerheds-recall på 102 testtanker, uden falske positiver">safety recall on 102 test thoughts, with no false positives</span></div>
+   <div><b data-da="3,5 s">3.5 s</b><span data-da="mediantid fra tanke til fire svar i eval'en">median time from thought to four answers in the eval</span></div>
+   <div><b>$0.0009</b><span data-da="i modelomkostning pr. færdigt kort">in model cost per finished card</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="pj tl" aria-labelledby="h-thinline">
+ <div class="in">
+  <div class="top"><img class="ic" src="img/thinline.png" alt="Thinline app icon" data-da-alt="Thinlines app-ikon"><p class="st"><i></i><span data-da="iOS og Android · udgivet">iOS &amp; Android · live</span></p></div>
+  <h3 id="h-thinline">Thinline</h3>
+  <div class="cols">
+   <div class="tx">
+    <p class="lede" data-da="En privat tracker for synd og fristelser. Alt bliver på telefonen.">A private tracker for sins and temptations. Everything stays on the phone.</p>
+    <p data-da="Appen er local-first og uden konto: log, noter, dagbog og samvittighedsransagelse ligger i SQLite på telefonen, uden kopi på en server og uden login. Det gør lagringen til den mest risikable kode i appen, så migrationer og gendannelse behandles som uigenkaldelige og er dækket af tests. Backup er et arkiv, brugeren selv har, og som kan krypteres med en adgangssætning (Argon2id).">It is local-first and accountless: logs, notes, journal and examen live in SQLite on the phone, with no server copy and no sign-in. That makes storage the riskiest code in the app, so migrations and restore are treated as irreversible and covered by tests. Backups are an archive the user keeps, optionally encrypted with a passphrase (Argon2id).</p>
+    <p data-da="Det er et pnpm-monorepo: appen i Expo SDK 57 til iOS og Android, delte pakker og en statisk hjemmeside i Next.js. Dertil Face ID-lås, widgets på hjemmeskærmen og abonnement via RevenueCat.">It is a pnpm monorepo: the Expo SDK 57 app for iOS and Android, shared packages and a static Next.js site. On top of that: Face ID lock, home-screen widgets and subscriptions through RevenueCat.</p>
+   </div>
+   <div>
+    <dl>
+     <div><dt data-da="Platform">Platform</dt><dd>iPhone, Android</dd></div>
+     <div><dt data-da="Klient">Client</dt><dd>Expo SDK 57, React Native, TypeScript</dd></div>
+     <div><dt>Data</dt><dd data-da="SQLite på telefonen, ingen backend">SQLite on the phone, no backend</dd></div>
+     <div><dt data-da="Sikkerhed">Security</dt><dd data-da="Face ID-lås, krypteret backup">Face ID lock, encrypted backups</dd></div>
+     <div><dt data-da="Betaling">Payment</dt><dd>RevenueCat</dd></div>
+     <div><dt data-da="Hjemmeside">Website</dt><dd data-da="Next.js, statisk">Next.js, static</dd></div>
+    </dl>
+    <p class="lk"><a href="https://usethinline.app/" target="_blank" rel="noopener">usethinline.app ↗</a><a href="https://apps.apple.com/dk/app/thinline-private-sin-tracker/id6805523659" target="_blank" rel="noopener">App Store ↗</a></p>
+   </div>
+  </div>
+  <div class="nums">
+   <div><b>0</b><span data-da="servere med brugerens data">servers holding the user's data</span></div>
+   <div><b>108</b><span data-da="testfiler, blandt andet for migrationer og gendannelse">test files, including migrations and restore</span></div>
+   <div><b>2</b><span data-da="platforme fra én kodebase">platforms from one codebase</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="pj as" aria-labelledby="h-appsail">
+ <div class="in">
+  <div class="top"><span class="ic" aria-hidden="true">A</span><p class="st"><i></i><span data-da="Web · under udvikling">Web · in development</span></p></div>
+  <h3 id="h-appsail">Appsail</h3>
+  <div class="cols">
+   <div class="tx">
+    <p class="lede" data-da="Et sted, hvor folk, der bygger apps, tester hinandens arbejde og optjener credits for det.">A place where people who build apps test each other's work and earn credits for it.</p>
+    <p data-da="Testere bruger deres credits på at booste egne projekter, så pladsen i feedet kommer af at deltage og ikke af et budget. Jeg byggede den i SvelteKit 2 og Svelte 5, et framework jeg ikke havde brugt før, netop for at lære noget nyt: Postgres med Drizzle, Better Auth med e-mail og GitHub, Stripe til køb af credits, S3-uploads med presigned URL'er og WebSockets til chat og live saldo.">Testers spend their credits to boost their own projects, so a place in the feed comes from taking part, not from a budget. I built it in SvelteKit 2 and Svelte 5, a framework I had never used before, on purpose: Postgres with Drizzle, Better Auth with email and GitHub, Stripe for buying credits, presigned S3 uploads and WebSockets for chat and live balances.</p>
+    <p data-da="Feed-scoring, credit-regler og henvisninger testes mod en rigtig Postgres i Docker, og dev, staging og produktion har hver sin service og database på Railway.">Feed scoring, credit rules and referrals are tested against a real Postgres in Docker, and dev, staging and production each have their own service and database on Railway.</p>
+   </div>
+   <div>
+    <dl>
+     <div><dt data-da="Platform">Platform</dt><dd>Web</dd></div>
+     <div><dt>Framework</dt><dd>SvelteKit 2, Svelte 5, TypeScript</dd></div>
+     <div><dt>Data</dt><dd>Postgres, Drizzle</dd></div>
+     <div><dt data-da="Login og betaling">Auth &amp; payment</dt><dd data-da="Better Auth (e-mail, GitHub), Stripe">Better Auth (email, GitHub), Stripe</dd></div>
+     <div><dt>Hosting</dt><dd data-da="Railway, tre miljøer">Railway, three environments</dd></div>
+    </dl>
+    <p class="lk"><a href="https://appsail-dev.up.railway.app/discover" target="_blank" rel="noopener" data-da="Se preview ↗">Open the preview ↗</a></p>
+   </div>
+  </div>
+  <div class="nums">
+   <div><b>3</b><span data-da="miljøer: dev, staging og produktion">environments: dev, staging and production</span></div>
+   <div><b>53</b><span data-da="testfiler mod en rigtig Postgres">test files against a real Postgres</span></div>
+   <div><b>4</b><span data-da="integrationer: Stripe, S3, Better Auth og WebSockets">integrations: Stripe, S3, Better Auth and WebSockets</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.xh{display:grid;gap:12px;margin-bottom:clamp(40px,5vw,72px)}
+.xr{display:grid;gap:8px 32px;padding-block:30px;border-top:1px solid var(--line)}
+.xr:last-of-type{border-bottom:1px solid var(--line)}
+@media(min-width:900px){.xr{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+.xr h3{font-size:clamp(22px,2.2vw,30px);line-height:1;letter-spacing:-.015em}
+.xr .co{display:block;font-size:16px;color:var(--am);margin-top:10px;font-weight:500}
+.xr .y{display:block;font-size:15px;color:var(--mu);margin-top:4px}
+.xr p{margin:0 0 .6em;color:#d9d3c6}
+.xr p:last-child{margin:0}
+.edu{margin-top:28px;font-size:16px;color:var(--mu)}
+</style>
+<section class="sec" id="experience">
+ <div class="in">
+  <div class="xh"><h2 data-da="Erfaring">Experience</h2></div>
+  <div class="xr"><div><h3 data-da="Stifter og AI-ingeniør">Founder &amp; AI Engineer</h3><span class="co">Bithavn, Copenhagen</span><span class="y" data-da="2026 – nu">2026 – present</span></div><div>
+   <p data-da="Mit eget firma. Jeg bygger og udgiver Thinline og Angles: produkt, iOS, API, betaling og App Store-release.">My own company. I build and ship Thinline and Angles: product, iOS, API, payments and App Store release.</p></div></div>
+  <div class="xr"><div><h3 data-da="Full-Stack Software Engineer og softwarearkitekt">Full-Stack Software Engineer &amp; Software Architect</h3><span class="co">Rambøll, Copenhagen</span><span class="y" data-da="sep. 2023 – dec. 2025">Sep 2023 – Dec 2025</span></div><div>
+   <p data-da="Ledede leverancen for et team på fem til seks i en arkitektonisk refaktorering af Incept-analysedashboardet. Forespørgsler og API-svar gik fra flere sekunder til millisekunder.">Led feature delivery for a team of five to six on an architectural refactor of the Incept analytics dashboard. Queries and API responses went from several seconds to milliseconds.</p>
+   <p data-da="Erstattede gammel, synkron PHP på én kerne med samtidighed i Node.js og forbedrede køretiden med omkring 90 %.">Replaced legacy single-core synchronous PHP with Node.js concurrency and cut runtime by about 90%.</p>
+   <p data-da="Byggede TypeScript-, React- og Node.js-apps og REST-API'er mellem analysetjenester og klienter, og kørte et ugentligt mentorprogram for tre praktikanter.">Built TypeScript, React and Node.js apps and REST APIs between analytical services and clients, and ran weekly mentoring for three interns.</p></div></div>
+  <div class="xr"><div><h3>Full-Stack Developer</h3><span class="co">Goodiebox, Copenhagen</span><span class="y" data-da="feb. 2022 – aug. 2023">Feb 2022 – Aug 2023</span></div><div>
+   <p data-da="Byggede responsive TypeScript-webapps på interne og eksterne REST-API'er, integrationer i leveringskæden og adressetjenester, og moderniserede gammel React-kode.">Built responsive TypeScript web apps on internal and external REST APIs, delivery-chain integrations and address services, and modernised legacy React.</p></div></div>
+  <div class="xr"><div><h3>Backend Developer</h3><span class="co">Råhandel / Pantrii, Copenhagen</span><span class="y" data-da="apr. 2021 – feb. 2022">Apr 2021 – Feb 2022</span></div><div>
+   <p data-da="Byggede REST- og GraphQL-API'er i Node.js til en markedsplads, designede relationelle skemaer og skar 20–30 % af svartiderne ved at stramme forespørgsler op.">Built REST and GraphQL APIs in Node.js for a marketplace, designed relational schemas and cut response times by 20–30% by tightening queries.</p></div></div>
+  <div class="xr"><div><h3 data-da="Backend Developer, praktik">Backend Developer, intern</h3><span class="co">Seluxit, Aalborg</span><span class="y" data-da="feb. – apr. 2021">Feb – Apr 2021</span></div><div>
+   <p data-da="Go, gRPC, JSON-RPC og WebSockets samt egen TCP-server og -klient.">Go, gRPC, JSON-RPC and WebSockets, plus a custom TCP server and client.</p></div></div>
+ </div>
+</section>
+
+<style>
+.sk{background:#0f1124}
+.skg{display:grid;gap:0 5vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:clamp(40px,5vw,72px)}
+.skg div{padding:20px 0;border-top:1px solid var(--line)}
+.skg b{display:block;font-weight:600;font-size:15px;color:var(--am);margin-bottom:6px}
+.skg span{font-size:19px;line-height:1.45}
+</style>
+<section class="sec sk" id="skills">
+ <div class="in">
+  <h2 data-da="Kompetencer">Skills</h2>
+  <div class="skg">
+   <div><b>AI</b><span data-da="Mistral og OpenAI API'er, modelvalg pr. trin med fallback, evals med judge-model, promptdesign, Cursor">Mistral and OpenAI APIs, per-step model routing with fallback, evals with a judge model, prompt design, Cursor</span></div>
+   <div><b data-da="Sprog">Languages</b><span data-da="TypeScript, JavaScript, Swift, Go til sideprojekter">TypeScript, JavaScript, Swift, Go for side projects</span></div>
+   <div><b>Frontend</b><span data-da="React, Next.js, SvelteKit, React Native og Expo, SwiftUI">React, Next.js, SvelteKit, React Native and Expo, SwiftUI</span></div>
+   <div><b>Backend</b><span>Node.js, Hono, REST, GraphQL</span></div>
+   <div><b>Data</b><span data-da="Postgres, SQLite, Drizzle ORM, Vitest-tests mod rigtige databaser">Postgres, SQLite, Drizzle ORM, Vitest tests against real databases</span></div>
+   <div><b data-da="Udgivelse">Shipping</b><span data-da="Docker, Railway, App Store-releases, StoreKit 2, RevenueCat, Stripe, Git">Docker, Railway, App Store releases, StoreKit 2, RevenueCat, Stripe, Git</span></div>
+  </div>
+  <p class="edu" data-da="Uddannelse: automationsteknolog, UCN, 2019–2021. Kandidat i filosofi og geografi, Universitetet i Zadar, 2016.">Education: automation engineering, UCN, 2019–2021. MA in philosophy and geography, University of Zadar, 2016.</p>
+ </div>
+</section>
+
+<style>
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,20px)}
+@media(max-width:700px){.life{grid-template-columns:minmax(0,1fr)}}
+.life figure{margin:0}
+.life .ph{aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#1d2044}
+.life img{width:100%;height:100%;object-fit:cover}
+.life figcaption{font-size:15px;color:var(--mu);margin-top:10px}
+</style>
+<section class="sec" id="life" style="padding-top:clamp(72px,9vw,120px)">
+ <div class="in">
+  <p class="lab" data-da="Uden for arbejdet">Outside work</p>
+  <div class="life">
+   <figure><div class="ph"><img src="img/obitelj.jpg" alt="Josip holding his baby son, with his wife beside them" data-da-alt="Josip med sin lille søn på armen og sin kone ved siden af" loading="lazy" style="object-position:45% 30%"></div><figcaption data-da="Min kone og vores søn på 18 måneder.">My wife and our 18-month-old son.</figcaption></figure>
+   <figure><div class="ph"><img src="img/let.jpg" alt="Sunset over islands and a lit coastline, seen from an aeroplane window" data-da-alt="Solnedgang over øer og en oplyst kyst set fra et flyvindue" loading="lazy" style="object-position:50% 50%"></div><figcaption data-da="På vej et sted hen. Senest Lapland, Algarve og Seoul.">On the way somewhere. Lately Lapland, the Algarve and Seoul.</figcaption></figure>
+   <figure><div class="ph"><img src="img/kierkegaard.jpg" alt="Pencil sketch of Søren Kierkegaard by Niels Christian Kierkegaard, around 1840" data-da-alt="Blyantskitse af Søren Kierkegaard af Niels Christian Kierkegaard, omkring 1840" loading="lazy" style="object-position:50% 25%"></div><figcaption data-da="Kierkegaard, min yndlingsfilosof.">Kierkegaard, my favourite philosopher.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+.ct{background:var(--am);color:var(--ink)}
+.ct h2{font-size:clamp(56px,12vw,190px);margin-bottom:clamp(36px,5vw,64px)}
+.ml{display:inline-block;font-size:clamp(24px,3.4vw,46px);font-weight:700;font-stretch:112%;letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;overflow-wrap:anywhere}
+.cl{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:36px;font-size:17px;font-weight:500}
+.cl a{text-underline-offset:5px}
+.fb{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(64px,8vw,110px);padding-top:18px;border-top:1px solid rgba(20,19,16,.25);font-size:14px}
+</style>
+<footer class="sec ct" id="contact" style="padding-bottom:28px">
+ <div class="in">
+  <h2 data-da="Lad os tale sammen.">Let's talk.</h2>
+  <a class="ml" href="mailto:josipmiljak@proton.me">josipmiljak@proton.me</a>
+  <div class="cl"><a href="https://bithavn.app/" target="_blank" rel="noopener">bithavn.app ↗</a><a href="https://www.linkedin.com/in/josip-miljak/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/io-m" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="fb"><span>© 2026 Josip Miljak</span><a href="#top" data-da="Til toppen ↑">Back to top ↑</a></div>
+ </div>
+</footer>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const menu=$('#menu'),mb=$('#mb');
+const setMenu=o=>{menu.classList.toggle('o',o);menu.setAttribute('aria-hidden',String(!o));mb.setAttribute('aria-expanded',String(o));document.body.style.overflow=o?'hidden':''};
+mb.addEventListener('click',()=>setMenu(true));
+$('#mc').addEventListener('click',()=>setMenu(false));
+$$('#menu nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+/* hero: the fresco opens from an arch to the full screen */
+const hero=$('#hero'),hs=$('#hs'),arch=$('#arch'),fresco=$('#fresco'),nav=$('#nav');
+let tick=false;
+const draw=()=>{tick=false;
+ nav.classList.toggle('s',scrollY>hero.offsetHeight-innerHeight*.6);
+ if(rm)return;
+ const r=hero.getBoundingClientRect(),h=r.height-innerHeight,p=h>0?cl(-r.top/h):1,e=1-(1-cl(p/.8))**3;
+ const W=innerWidth,H=innerHeight,narrow=W<700;
+ const side=(narrow?.07:.24)*W*(1-e),top=(narrow?.31:.38)*H*(1-e),rad=(W/2-side)*(1-e);
+ arch.style.clipPath=`inset(${top.toFixed(1)}px ${side.toFixed(1)}px 0px ${side.toFixed(1)}px round ${rad.toFixed(1)}px ${rad.toFixed(1)}px 0px 0px)`;
+ fresco.style.transform=`scale(${(1.12-.12*e).toFixed(4)})`;
+ hs.style.setProperty('--o',cl((e-.55)/.4).toFixed(3));
+};
+const req=()=>{if(!tick){tick=true;requestAnimationFrame(draw)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);draw();
+/* project names fill the full width of the column */
+const fit=()=>$$('.pj h3').forEach(h=>{h.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(h);const s=r.getBoundingClientRect().width,w=h.clientWidth;if(s>0)h.style.fontSize=Math.min(240,Math.max(40,100*w/s*.99)).toFixed(1)+'px'});
+/* headings that would run past the screen edge shrink to fit it */
+const shrink=()=>$$('h2,.xr h3').forEach(h=>{h.style.fontSize='';const r=document.createRange();r.selectNodeContents(h);const w=h.clientWidth;let s=0;for(const q of r.getClientRects())s=Math.max(s,q.width);if(s>w&&w>0)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*w/s*.98).toFixed(1)+'px'});
+const fitAll=()=>{fit();shrink()};
+fitAll();addEventListener('resize',fitAll);try{document.fonts.ready.then(fitAll)}catch(e){}
+/* language: English in the HTML, Danish in data-da attributes */
+const T=$$('[data-da]').map(el=>({el,en:el.innerHTML,da:el.dataset.da}));
+const AT=[...$$('[data-da-alt]').map(el=>({el,k:'alt',en:el.alt,da:el.dataset.daAlt})),...$$('[data-da-label]').map(el=>({el,k:'aria-label',en:el.getAttribute('aria-label'),da:el.dataset.daLabel}))];
+const setLang=l=>{T.forEach(o=>o.el.innerHTML=o[l]);AT.forEach(o=>o.el.setAttribute(o.k,o[l]));
+ document.documentElement.lang=l;
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ try{localStorage.setItem('lang',l)}catch(e){}};
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let l0='en';try{l0=localStorage.getItem('lang')||(navigator.language||'').slice(0,2)}catch(e){}
+setLang(l0==='da'?'da':'en');
+}
+</script>
+</body>
+</html>
